@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #ff9a9e, #1a1a2e);
+      overflow: hidden;
+      color: white;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-10vh); }
+    }
+
+    .box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 420px;
+      padding: 30px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      text-align: center;
+    }
+
+    p {
+      opacity: 0;
+      transition: 0.8s;
+    }
+
+    .show {
+      opacity: 1;
+    }
+
+    .big {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffccd5;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #ff4d6d;
+      font-weight: bold;
+      cursor: pointer;
+      position: relative;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<div class="box">
+  <p id="p1">Tap anywhere first… 💖</p>
+
+  <p id="p2">I’m tired of us just dropping hints and sending songs back and forth.</p>
+  <p id="p3">I think we’ve both known where this was going for a while, and I’m ready to stop playing it safe.</p>
+  <p id="p4">I actually want to "ruin the friendship" like the song says.</p>
+  <p id="p5">I don't want to just be the person you talk to—I want to be yours.</p>
+  <p id="p6">Since tomorrow is May...</p>
+  <p id="p7" class="big">May I be yours?</p>
+  <p id="p8">I really like you, Kyar Lay :></p>
+  <p id="p9">Will you be mine until the end of time?</p>
+
+  <div id="buttons" style="display:none;">
+    <button onclick="yesClick()">Yes 💕</button>
+    <button id="noBtn">No 😝</button>
+  </div>
+</div>
+
+<audio id="music" src="song1.mp3" loop></audio>
+
+<script>
+// stars
+for (let i = 0; i < 60; i++) {
+  let s = document.createElement("div");
+  s.className = "star";
+  s.style.left = Math.random()*100 + "vw";
+  s.style.top = Math.random()*100 + "vh";
+  document.body.appendChild(s);
+}
+
+// hearts
+for (let i = 0; i < 15; i++) {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(h);
+}
+
+// reveal text safely
+const lines = ["p1","p2","p3","p4","p5","p6","p7","p8","p9"];
+let i = 0;
+
+function showNext() {
+  if (i < lines.length) {
+    let el = document.getElementById(lines[i]);
+    if (el) el.classList.add("show");
+    i++;
+    setTimeout(showNext, 1500);
+  } else {
+    document.getElementById("buttons").style.display = "block";
+  }
+}
+
+// start after tap
+document.body.addEventListener("click", () => {
+  document.getElementById("music").play().catch(()=>{});
+  showNext();
+}, { once: true });
+
+// yes
+function yesClick() {
+  alert("You just made me the happiest person alive 💖");
+}
+
+// runaway no
+let noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.transform = `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
+});
+</script>
+
+</body>
+</html>
