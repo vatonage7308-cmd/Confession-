@@ -2,158 +2,133 @@
 
 <html>
 <head>
-  <meta charset="UTF-8">
-  <title>For You 💖</title>
+<meta charset="UTF-8">
+<title>For You 💖</title>
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: radial-gradient(circle at top, #ff9a9e, #1a1a2e);
-      overflow: hidden;
-      color: white;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(#ff9a9e, #1a1a2e);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
 
-    .star {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      background: white;
-      animation: twinkle 2s infinite alternate;
-    }
+/* box */
+.box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.15);
+  padding: 25px;
+  border-radius: 20px;
+  width: 85%;
+  max-width: 400px;
+}
 
-    @keyframes twinkle {
-      from { opacity: 0.2; }
-      to { opacity: 1; }
-    }
+/* text animation */
+p {
+  opacity: 0;
+  transition: 0.6s;
+}
+.show {
+  opacity: 1;
+}
 
-    .heart {
-      position: absolute;
-      font-size: 18px;
-      animation: float 6s linear infinite;
-    }
+.big {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffd1dc;
+}
 
-    @keyframes float {
-      0% { transform: translateY(100vh); }
-      100% { transform: translateY(-10vh); }
-    }
+/* buttons */
+button {
+  padding: 10px 15px;
+  margin: 10px;
+  border-radius: 20px;
+  border: none;
+  background: white;
+  color: #ff4d6d;
+  font-weight: bold;
+}
 
-    .box {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 90%;
-      max-width: 420px;
-      padding: 30px;
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(20px);
-      border-radius: 25px;
-      text-align: center;
-    }
-
-    p {
-      opacity: 0;
-      transition: 0.8s;
-    }
-
-    .show {
-      opacity: 1;
-    }
-
-    .big {
-      font-size: 24px;
-      font-weight: bold;
-      color: #ffccd5;
-    }
-
-    button {
-      padding: 10px 20px;
-      margin: 10px;
-      border: none;
-      border-radius: 25px;
-      background: white;
-      color: #ff4d6d;
-      font-weight: bold;
-      cursor: pointer;
-      position: relative;
-    }
-  </style>
+/* hearts */
+.heart {
+  position: absolute;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+</style>
 
 </head>
 
 <body>
 
 <div class="box">
-  <p id="p1">Tap anywhere first… 💖</p>
+<p id="p1">Tap anywhere… 💖</p>
+<p id="p2">I’m tired of us just dropping hints and sending songs back and forth.</p>
+<p id="p3">I think we’ve both known where this was going for a while.</p>
+<p id="p4">I actually want to "ruin the friendship".</p>
+<p id="p5">I don’t want to just be someone you talk to.</p>
+<p id="p6">I want to be yours.</p>
+<p id="p7">Since tomorrow is May…</p>
+<p id="p8" class="big">May I be yours?</p>
+<p id="p9">I really like you, Kyar Lay :></p>
+<p id="p10">Will you be mine?</p>
 
-  <p id="p2">I’m tired of us just dropping hints and sending songs back and forth.</p>
-  <p id="p3">I think we’ve both known where this was going for a while, and I’m ready to stop playing it safe.</p>
-  <p id="p4">I actually want to "ruin the friendship" like the song says.</p>
-  <p id="p5">I don't want to just be the person you talk to—I want to be yours.</p>
-  <p id="p6">Since tomorrow is May...</p>
-  <p id="p7" class="big">May I be yours?</p>
-  <p id="p8">I really like you, Kyar Lay :></p>
-  <p id="p9">Will you be mine until the end of time?</p>
-
-  <div id="buttons" style="display:none;">
-    <button onclick="yesClick()">Yes 💕</button>
-    <button id="noBtn">No 😝</button>
-  </div>
+<div id="btns" style="display:none;">
+<button onclick="yes()">Yes 💕</button>
+<button id="no">No 😝</button>
+</div>
 </div>
 
 <audio id="music" src="song1.mp3" loop></audio>
 
 <script>
-// stars
-for (let i = 0; i < 60; i++) {
-  let s = document.createElement("div");
-  s.className = "star";
-  s.style.left = Math.random()*100 + "vw";
-  s.style.top = Math.random()*100 + "vh";
-  document.body.appendChild(s);
+// floating hearts
+for(let i=0;i<15;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="💖";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
 }
 
-// hearts
-for (let i = 0; i < 15; i++) {
-  let h = document.createElement("div");
-  h.className = "heart";
-  h.innerHTML = "💖";
-  h.style.left = Math.random()*100 + "vw";
-  document.body.appendChild(h);
+// text show
+let ids=["p1","p2","p3","p4","p5","p6","p7","p8","p9","p10"];
+let i=0;
+
+function next(){
+ if(i<ids.length){
+  document.getElementById(ids[i]).classList.add("show");
+  i++;
+  setTimeout(next,1200);
+ } else {
+  document.getElementById("btns").style.display="block";
+ }
 }
 
-// reveal text safely
-const lines = ["p1","p2","p3","p4","p5","p6","p7","p8","p9"];
-let i = 0;
-
-function showNext() {
-  if (i < lines.length) {
-    let el = document.getElementById(lines[i]);
-    if (el) el.classList.add("show");
-    i++;
-    setTimeout(showNext, 1500);
-  } else {
-    document.getElementById("buttons").style.display = "block";
-  }
-}
-
-// start after tap
-document.body.addEventListener("click", () => {
-  document.getElementById("music").play().catch(()=>{});
-  showNext();
-}, { once: true });
+// start
+document.body.onclick=function(){
+ next();
+ document.getElementById("music").play().catch(()=>{});
+};
 
 // yes
-function yesClick() {
-  alert("You just made me the happiest person alive 💖");
+function yes(){
+ alert("You made me the happiest 💖");
 }
 
-// runaway no
-let noBtn = document.getElementById("noBtn");
-noBtn.addEventListener("mouseover", () => {
-  noBtn.style.transform = `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
-});
+// no runs away
+let n=document.getElementById("no");
+n.onmouseover=function(){
+ n.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+};
 </script>
 
 </body>
